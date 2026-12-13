@@ -117,6 +117,7 @@ const ProjectsComponent = () => {
                 alt={p.altErp}
                 width={720}
                 height={600}
+                sizes="(min-width: 768px) 50vw, 100vw"
                 className="h-full w-full object-cover object-left-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
             </div>

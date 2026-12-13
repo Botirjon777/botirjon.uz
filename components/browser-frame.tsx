@@ -36,6 +36,7 @@ const BrowserFrame = ({
         width={width}
         height={height}
         priority={priority}
+        sizes="(min-width: 1152px) 1104px, 100vw"
         className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
       />
     </div>
