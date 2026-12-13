@@ -2,9 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { FiArrowRight } from "react-icons/fi";
+import { EmText } from "@/components/em";
+import OnwardLinks from "@/components/onward-links";
 import PageHeader from "@/components/page-header";
 import { format } from "@/i18n/get-dictionary";
 import { useI18n } from "@/i18n/provider";
+import { useReveal } from "@/hooks/use-reveal";
 
 const TECH = [
   "TypeScript",
@@ -24,8 +29,16 @@ const TECH = [
 ];
 
 const AboutComponent = () => {
-  const { t } = useI18n();
+  useReveal();
+  const { t, href } = useI18n();
   const a = t.about;
+  const nav = t.common.nav;
+
+  // What he is building now: the two products, in their own words.
+  const now = [
+    { name: "Bronit", role: t.bronit.facts[0].value, text: t.bronit.summary, to: "/projects" },
+    { name: "Zukkolar", role: t.zukkolar.facts[0].value, text: t.zukkolar.summary, to: "/projects#zukkolar" },
+  ];
 
   const [years, setYears] = useState("3.9");
   useEffect(() => {
@@ -76,6 +89,119 @@ const AboutComponent = () => {
               ))}
             </ul>
           </div>
+        </div>
+
+        {/* ═══ NOW ═══════════════════════════════════════════ */}
+        <section className="mt-24 border-t border-line pt-10">
+          <div className="reveal mb-10 grid gap-6 md:grid-cols-[1fr_1.5fr] md:items-end">
+            <p className="eyebrow">{a.nowEyebrow}</p>
+            <h2 className="display text-5xl sm:text-6xl">
+              <EmText value={a.nowTitle} />
+            </h2>
+          </div>
+          <div className="grid gap-px border border-line bg-line md:grid-cols-2">
+            {now.map(({ name, role, text, to }, i) => (
+              <article
+                key={name}
+                className="reveal flex flex-col justify-between bg-black p-8"
+                style={{ transitionDelay: `${i * 0.08}s` }}
+              >
+                <div className="flex items-center justify-between gap-4">
+                  <h3 className="font-display text-4xl text-paper">{name}</h3>
+                  <span className="eyebrow text-right">{role}</span>
+                </div>
+                <p className="mt-6 leading-relaxed text-paper/70">{text}</p>
+                <Link
+                  href={href(to)}
+                  className="eyebrow group mt-8 inline-flex items-center gap-2 transition-colors hover:text-flame"
+                >
+                  {format(a.moreAbout, { name })}
+                  <FiArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ═══ HOW I WORK ════════════════════════════════════ */}
+        <section className="mt-24 border-t border-line pt-10">
+          <div className="reveal mb-10 grid gap-6 md:grid-cols-[1fr_1.5fr] md:items-end">
+            <p className="eyebrow">{a.principlesEyebrow}</p>
+            <h2 className="display text-5xl sm:text-6xl">
+              <EmText value={a.principlesTitle} />
+            </h2>
+          </div>
+          <div className="grid border-t border-line md:grid-cols-2">
+            {a.principles.map(({ title, text, post, postTitle }, i) => (
+              <article
+                key={title}
+                className="reveal border-b border-line py-8 md:px-8 md:odd:border-r md:odd:pl-0"
+                style={{ transitionDelay: `${(i % 2) * 0.08}s` }}
+              >
+                <p className="font-mono text-[11px] text-flame">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="mt-4 font-display text-3xl text-paper">{title}</h3>
+                <p className="mt-3 leading-relaxed text-paper/70">{text}</p>
+                <Link
+                  href={href(`/blog/${post}`)}
+                  className="group mt-5 inline-flex items-center gap-2 text-sm text-paper/60 transition-colors hover:text-flame"
+                >
+                  <span className="eyebrow">{t.blog.readPost}</span>
+                  <span>{postTitle}</span>
+                  <FiArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ═══ TIMELINE ══════════════════════════════════════ */}
+        <section className="mt-24 border-t border-line pt-10">
+          <div className="reveal mb-10 flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="eyebrow mb-6">{a.timelineEyebrow}</p>
+              <h2 className="display text-5xl sm:text-6xl">
+                <EmText value={a.timelineTitle} />
+              </h2>
+            </div>
+            <Link
+              href={href("/experience")}
+              className="eyebrow group inline-flex items-center gap-2 transition-colors hover:text-flame"
+            >
+              {a.timelineMore}
+              <FiArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+          <ol className="reveal border-t border-line">
+            {t.experience.items.map(({ role, company, period }) => (
+              <li
+                key={company}
+                className="grid gap-1 border-b border-line py-4 sm:grid-cols-[14rem_1fr_auto] sm:items-baseline sm:gap-8"
+              >
+                <span className="eyebrow">{period}</span>
+                <span className="font-display text-2xl text-paper">{company}</span>
+                <span className="text-sm text-paper/60">{role}</span>
+              </li>
+            ))}
+            <li className="grid gap-1 border-b border-line py-4 sm:grid-cols-[14rem_1fr_auto] sm:items-baseline sm:gap-8">
+              <span className="eyebrow">{t.education.period}</span>
+              <Link href={href("/education")} className="font-display text-2xl text-paper transition-colors hover:text-flame">
+                {t.education.university}
+              </Link>
+              <span className="text-sm text-paper/60">{t.education.degree}</span>
+            </li>
+          </ol>
+        </section>
+
+        <div className="mt-24">
+          <OnwardLinks
+            eyebrow={a.nextEyebrow}
+            links={[
+              { to: "/projects", label: nav.work, text: a.next.projects },
+              { to: "/experience", label: nav.experience, text: a.next.experience },
+              { to: "/blog", label: nav.blog, text: a.next.blog },
+              { to: "/contact", label: nav.contact, text: a.next.contact },
+            ]}
+          />
         </div>
       </div>
     </main>

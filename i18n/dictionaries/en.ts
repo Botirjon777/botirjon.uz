@@ -259,6 +259,47 @@ const en = {
     },
     available: "Open to new projects",
     techTitle: "Tech I use",
+    nowEyebrow: "Now",
+    nowTitle: { before: "What I'm ", em: "building." } as Em,
+    moreAbout: "More about {name}",
+    principlesEyebrow: "How I work",
+    principlesTitle: { before: "A few things I ", em: "hold to." } as Em,
+    principles: [
+      {
+        title: "One system, not five tools",
+        text: "A hotel guest who books the spa is the same guest who orders dinner to the room and checks out tomorrow, so the bill should know all of it. I build one product with modules a business switches on when it needs them, not five tools glued together.",
+        post: "why-i-built-bronit",
+        postTitle: "Why I built Bronit",
+      },
+      {
+        title: "Meet people where they already work",
+        text: "Hotel staff in Uzbekistan have Telegram open all day. So Bronit sends bookings and room-service orders there, with buttons to move each one along, instead of asking staff to install one more app.",
+        post: "telegram-as-a-staff-tool",
+        postTitle: "Telegram as a staff tool",
+      },
+      {
+        title: "Build for the person at the desk",
+        text: "A lot of what Bronit does was shaped by watching hotel staff work. Screens have to read clearly and hold up on a phone at a reception desk, not only in a demo.",
+        post: "qr-menu-to-kitchen",
+        postTitle: "From a QR code to the kitchen",
+      },
+      {
+        title: "Let the build enforce the rules",
+        text: "Bronit is one large codebase, and its layers are lint rules set to error, so a wrong import fails the build instead of waiting for a review. A module a hotel has not bought is absent, not broken.",
+        post: "one-codebase-six-products",
+        postTitle: "One codebase, six products",
+      },
+    ],
+    timelineEyebrow: "Timeline",
+    timelineTitle: { before: "Where I've ", em: "been." } as Em,
+    timelineMore: "Full experience",
+    nextEyebrow: "Keep reading",
+    next: {
+      projects: "Bronit and Zukkolar: what they do, how they are built, and screenshots of both.",
+      experience: "Every role since 2022, with what I built in each one.",
+      blog: "Notes on building Bronit: the product, the architecture and the decisions behind it.",
+      contact: "Telegram, Instagram or email. Write about a project, a role, or just to say hi.",
+    },
   },
 
   experience: {
@@ -335,6 +376,8 @@ const en = {
     degree: "B.Sc. Computer Science",
     period: "Mar 2022 – Feb 2026",
     location: "Warsaw, Poland",
+    intro:
+      "I studied computer science in Warsaw from 2022 to 2026. From the first year I was also working as a software engineer, first at RadCode in the same city, alongside freelance work, and later at Premium Soft and AVADirect. Below is where the courses turned up in real work.",
     coursesTitle: "Relevant courses",
     courses: [
       "Algorithms & Data Structures",
@@ -350,11 +393,61 @@ const en = {
       "Software Engineering",
       "Artificial Intelligence",
     ],
+    appliedEyebrow: "In practice",
+    appliedTitle: { before: "Where the courses ", em: "showed up." } as Em,
+    applied: [
+      {
+        course: "REST API Development",
+        text: "Backend services and REST APIs at Premium Soft, built and maintained together with a cross-functional team.",
+      },
+      {
+        course: "Databases",
+        text: "PostgreSQL with Drizzle in Bronit, after a move from MongoDB; PostgreSQL with Prisma in Zukkolar; a TypeORM-to-Prisma migration at RadCode.",
+      },
+      {
+        course: "Machine Learning · AI",
+        text: "Machine learning projects with university students, and the AI chat bot that answers Bronit's hotel guests around the clock.",
+      },
+      {
+        course: "Software Engineering",
+        text: "Bronit is one codebase behind six products. Its layers are checked by the build, so each module stays independent of the others.",
+      },
+      {
+        course: "Cloud-Oriented Web Apps",
+        text: "Bronit runs as a SaaS platform: one web app for many hotels, where staff log in and see only their own hotel.",
+      },
+      {
+        course: "Operating Systems",
+        text: "Virtual machine projects with university students, and Bronit's POS, which runs on a Windows till in kiosk mode.",
+      },
+    ],
+    teachingEyebrow: "Learning by teaching",
+    teachingText:
+      "Since January 2023 I have worked with more than 50 university students on JavaScript, Python, machine learning and virtual machine projects, and every one of them was delivered.",
+    publicEyebrow: "On GitHub",
+    repos: [
+      {
+        name: "software-engineer",
+        text: "An open knowledge base in Uzbek for developers getting ready for interviews: frontend, backend, databases, networking, DevOps, system design and algorithms, with theory, questions, problems and projects.",
+      },
+      {
+        name: "neetcode-submissions",
+        text: "My NeetCode.io problem submissions: practice in algorithms and data structures.",
+      },
+    ],
+    nextEyebrow: "Keep reading",
+    next: {
+      experience: "The roles where this was put to work, from RadCode to Bronit.",
+      skills: "The tools I use, grouped by area, with where each was used.",
+      projects: "Bronit and Zukkolar, the two products I build.",
+    },
   },
 
   skills: {
     eyebrow: "Skills",
     title: { before: "Tools I ", em: "work with." } as Em,
+    intro:
+      "Most of these I use on Bronit and Zukkolar, the two products I build. The rest came from client work, earlier jobs and university. Under each group is where it was used, with links to the details.",
     categories: {
       frontend: "Frontend",
       backend: "Backend",
@@ -363,12 +456,63 @@ const en = {
       devops: "DevOps & tools",
       other: "Other",
     },
+    usedTitle: "Where I've used it",
+    used: {
+      frontend:
+        "Bronit's main app and Zukkolar are both written in Next.js, React and TypeScript, and so is this site. At RadCode I moved legacy styles to MUI 5, which improved the app's speed and appearance by 55%.",
+      backend:
+        "At Premium Soft I built and maintained backend services and REST APIs. In Bronit the server side lives inside the Next.js app as separate services: bookings, the calendar, contracts, the menu, TV, Telegram and fiscal receipts. Freelance work with students covered JavaScript and Python projects.",
+      database:
+        "Bronit keeps its data in PostgreSQL through Drizzle; it moved there from MongoDB with Mongoose. Zukkolar runs on PostgreSQL with Prisma. At RadCode I worked extensively with Prisma and moved parts of the codebase from TypeORM to Prisma.",
+      ai: "Bronit has an AI chat bot that answers guests around the clock and passes real requests to the staff who can act on them. Machine learning projects were part of my work with university students, and machine learning, deep learning and AI were part of my degree.",
+      devops:
+        "Bronit and Zukkolar both run in Docker, and the code lives in Git on GitHub. In Bronit the layers of the codebase are ESLint rules set to error, so the build itself stops an import that crosses a boundary.",
+      other:
+        "The Telegram Bot API is behind Bronit's staff alerts: a new booking or order reaches the right team with buttons to take it and mark it done. Zukkolar uses it too. Bronit's in-room TV launcher is a Flutter app installed on the room TVs.",
+    },
+    githubTitle: "On GitHub",
+    githubText:
+      "My public repositories also include work in Dart, Kotlin, Java, Rust and C++, an open knowledge base for developers in Uzbek, and my NeetCode problem submissions.",
+    nextEyebrow: "Keep reading",
+    next: {
+      projects: "See these tools at work in Bronit and Zukkolar.",
+      experience: "The roles behind each group, and what I built there.",
+      education: "The computer science degree, and where its courses turned up at work.",
+    },
   },
 
   contact: {
     eyebrow: "Contact",
     title: { before: "Let's build\nsomething ", em: "real." } as Em,
     intro: "I answer fastest on Telegram and Instagram. Write about a project, a role, or just to say hi.",
+    topicsEyebrow: "What to write about",
+    topics: [
+      {
+        title: "A project",
+        text: "A landing page, a web app, or a full system with a backend and an admin panel your team runs the business from. Tell me what it should do and who will use it. Bronit and Zukkolar show the kind of systems I build.",
+      },
+      {
+        title: "A role",
+        text: "If you are hiring an engineer, the experience page lists where I have worked and what I built there, from backend APIs to a whole hotel platform. I work across the stack: React and Next.js on the front, Node.js and Python on the back, PostgreSQL and MongoDB underneath.",
+      },
+      {
+        title: "Just to say hi",
+        text: "Questions about Bronit, Zukkolar, a blog post or one of my videos are welcome too.",
+      },
+    ],
+    briefEyebrow: "A good first message",
+    briefTitle: { before: "What helps me ", em: "answer well." } as Em,
+    briefIntro: "You don't need a full specification. A few lines on these points are enough to start:",
+    brief: [
+      "What you want to build, and who will use it.",
+      "What exists already: a design, a site, some code, or a process that runs on paper or in Excel.",
+      "When you would like it ready, and whether that date is fixed.",
+      "A budget range, if you have one in mind.",
+    ],
+    servicesEyebrow: "What I build",
+    whereEyebrow: "Where I am",
+    whereText:
+      "I'm based in Tashkent, Uzbekistan (UTC+5). You can write in English, Russian or Uzbek, the three languages this site is written in.",
     labels: {
       telegram: "Telegram",
       instagram: "Instagram",
