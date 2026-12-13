@@ -15,6 +15,8 @@ const ServicesComponent = ({ asPage = false }: { asPage?: boolean }) => {
   const { t } = useI18n();
   const s = t.services;
   const Heading = asPage ? "h1" : "h2";
+  // Card titles sit one level below the section heading on both pages.
+  const CardHeading = asPage ? "h2" : "h3";
 
   return (
     <section id="services" className={asPage ? "" : "border-t border-line"}>
@@ -42,7 +44,7 @@ const ServicesComponent = ({ asPage = false }: { asPage?: boolean }) => {
                   <Icon className="h-6 w-6 text-flame" />
                   <span className="font-mono text-[12px] text-mute">{String(i + 1).padStart(2, "0")}</span>
                 </div>
-                <h3 className="mt-10 font-display text-4xl text-paper">{item.title}</h3>
+                <CardHeading className="mt-10 font-display text-4xl text-paper">{item.title}</CardHeading>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-paper/70">{item.description}</p>
                 <ul className="mt-8 border-t border-line">
                   {item.features.map((feature) => (
@@ -67,7 +69,7 @@ const ServicesComponent = ({ asPage = false }: { asPage?: boolean }) => {
 
         <div className="reveal mt-6 flex flex-col items-start justify-between gap-6 border border-line p-8 md:flex-row md:items-center">
           <div>
-            <h3 className="font-display text-3xl text-paper">{s.pricingTitle}</h3>
+            <CardHeading className="font-display text-3xl text-paper">{s.pricingTitle}</CardHeading>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-paper/70">{s.pricingText}</p>
           </div>
           <a href={socials.telegram.href} target="_blank" rel="noopener noreferrer" className="btn-primary shrink-0">
