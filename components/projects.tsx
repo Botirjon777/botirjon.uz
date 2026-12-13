@@ -5,15 +5,17 @@ import { FiArrowUpRight } from "react-icons/fi";
 import BrowserFrame from "@/components/browser-frame";
 import { EmText } from "@/components/em";
 import { bronit } from "@/data/bronit";
+import { zukkolar } from "@/data/zukkolar";
 import { useI18n } from "@/i18n/provider";
 import { useReveal } from "@/hooks/use-reveal";
 
-/** The Bronit showcase: the one project this site presents. */
+/** The projects: Bronit, the company, then Zukkolar, the free IQ site. */
 const ProjectsComponent = () => {
   useReveal();
   const { t, locale } = useI18n();
   const p = t.projects;
   const b = t.bronit;
+  const z = t.zukkolar;
 
   const visit = (
     <a href={bronit.url} target="_blank" rel="noopener noreferrer" className="btn-primary group">
@@ -199,6 +201,103 @@ const ProjectsComponent = () => {
             </h2>
             <p className="mt-6 max-w-lg leading-relaxed text-paper/70">{p.ctaText}</p>
             <div className="mt-8">{visit}</div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ ZUKKOLAR ═══════════════════════════════════════ */}
+      <section id="zukkolar" className="scroll-mt-24 border-t border-line bg-ink-2">
+        <div className="mx-auto max-w-6xl px-6 py-24">
+          <div className="reveal grid gap-10 md:grid-cols-[1.3fr_1fr] md:items-end">
+            <div>
+              <p className="eyebrow mb-6 flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-flame" />
+                {z.eyebrow}
+              </p>
+              <h2 className="display text-7xl sm:text-9xl">
+                Zukkolar<em>.</em>
+              </h2>
+            </div>
+            <p className="font-display text-3xl leading-tight text-paper sm:text-4xl">{z.tagline}</p>
+          </div>
+
+          <dl className="reveal mt-12 grid grid-cols-2 border-t border-line md:grid-cols-4">
+            {z.facts.map(({ label, value }) => (
+              <div key={label} className="border-b border-line py-5 md:border-b-0 md:pr-6">
+                <dt className="eyebrow">{label}</dt>
+                <dd className="mt-2 text-paper">{value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <a
+            href={zukkolar.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="reveal group mt-12 block"
+            aria-label={`${z.open} ${zukkolar.domain}`}
+          >
+            <BrowserFrame src={zukkolar.images.home} alt={z.altHome} address={zukkolar.domain} width={1440} height={800} />
+          </a>
+
+          <p className="reveal mt-12 max-w-3xl leading-relaxed text-paper/70">{z.summary}</p>
+
+          <div className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2">
+            {z.features.map(({ name, kind, text }, i) => (
+              <article
+                key={name}
+                className="reveal flex min-h-[220px] flex-col justify-between bg-black p-8 transition-colors duration-300 hover:bg-ink-3"
+                style={{ transitionDelay: `${(i % 2) * 0.08}s` }}
+              >
+                <div className="flex items-center justify-between gap-4">
+                  <span className="font-mono text-[11px] text-flame">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="eyebrow text-right">{kind}</span>
+                </div>
+                <div className="mt-10">
+                  <h3 className="font-display text-4xl text-paper">{name}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-paper/70">{text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <dl className="mt-16 grid border-t border-line md:grid-cols-3">
+            {z.numbers.map(({ value, label }, i) => (
+              <div
+                key={label}
+                className="reveal border-b border-line py-10 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0"
+                style={{ transitionDelay: `${i * 0.08}s` }}
+              >
+                <dt className="font-display text-6xl text-flame sm:text-7xl">{value}</dt>
+                <dd className="mt-4 max-w-[16rem] leading-relaxed text-paper/70">{label}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-16 grid gap-12 md:grid-cols-[1.4fr_1fr] md:items-center">
+            <a href={zukkolar.url} target="_blank" rel="noopener noreferrer" className="reveal group block" aria-label={`${z.open} ${zukkolar.domain}`}>
+              <BrowserFrame
+                src={zukkolar.images.collections}
+                alt={z.altCollections}
+                address={`${zukkolar.domain}/savollar`}
+                width={1440}
+                height={800}
+              />
+            </a>
+            <div className="reveal">
+              <p className="eyebrow mb-6">{p.builtWith}</p>
+              <ul className="flex flex-wrap gap-2">
+                {zukkolar.stack.map((tech) => (
+                  <li key={tech} className="tag">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+              <a href={zukkolar.url} target="_blank" rel="noopener noreferrer" className="btn-primary group mt-8">
+                {z.open} {zukkolar.domain}
+                <FiArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            </div>
           </div>
         </div>
       </section>

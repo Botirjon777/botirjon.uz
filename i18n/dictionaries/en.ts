@@ -31,9 +31,9 @@ const en = {
       description: "Who Botirjon Shokirov is: founder of Bronit and full-stack engineer in Uzbekistan.",
     },
     projects: {
-      title: "Bronit | Botirjon Shokirov",
+      title: "Bronit & Zukkolar | Botirjon Shokirov",
       description:
-        "Bronit, software for hotels and restaurants in Uzbekistan: management, QR menu, POS, in-room TV and an AI chat bot in one system.",
+        "Bronit, software for hotels and restaurants in Uzbekistan, and Zukkolar, a free IQ test and logic questions in Uzbek: the projects Botirjon Shokirov founded and built.",
     },
     experience: {
       title: "Experience | Botirjon Shokirov",
@@ -157,6 +157,34 @@ const en = {
       { value: "+30%", label: "more guest ordering through TV and QR menu" },
       { value: "70%", label: "of guest requests routed automatically" },
     ],
+  },
+
+  zukkolar: {
+    eyebrow: "Also built by me",
+    tagline: "A free IQ test in Uzbek, with a certificate.",
+    summary:
+      "Zukkolar is a free site about thinking skills for Uzbek speakers. You take a 20-question IQ test that is scored against your own age group and get a certificate with a QR code. Then an IQ map trains each type of question step by step, and teachers print its logic question collections for class.",
+    facts: [
+      { label: "Role", value: "Creator & engineer" },
+      { label: "Type", value: "Free education site" },
+      { label: "For", value: "Students, parents, teachers" },
+      { label: "Languages", value: "UZ / RU" },
+    ],
+    features: [
+      { name: "IQ test", kind: "20 questions · certificate", text: "Matrices, number and letter sequences, analogies. The score is compared with people of the same age, and the result comes with a QR-coded certificate." },
+      { name: "IQ map", kind: "8 paths · 3 levels", text: "After the test, each type of question becomes a path: a short lesson, practice and a pass test, with an explanation for every answer." },
+      { name: "Question collections", kind: "7 collections · printable", text: "Logic questions for kindergarten, primary and secondary school, with answers and explanations, ready to print for a lesson." },
+      { name: "Rating", kind: "By age group", text: "The best IQ test results for each age group, so a 10-year-old is compared with other 10-year-olds." },
+    ],
+    numbers: [
+      { value: "1,200", label: "questions in the IQ test bank" },
+      { value: "255", label: "logic questions with explanations" },
+      { value: "Free", label: "no paid plans, no ads" },
+    ],
+    open: "Open",
+    more: "More about Zukkolar",
+    altHome: "Zukkolar home page: a free IQ test in Uzbek with a certificate",
+    altCollections: "Zukkolar logic question collection for grades 1–4, with answers",
   },
 
   projects: {
