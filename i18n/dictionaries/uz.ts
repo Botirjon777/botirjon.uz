@@ -30,9 +30,9 @@ const uz: Dictionary = {
       description: "Botirjon Shokirov kim: Bronit asoschisi va O'zbekistonlik full-stack muhandis.",
     },
     projects: {
-      title: "Bronit | Botirjon Shokirov",
+      title: "Bronit & Zukkolar | Botirjon Shokirov",
       description:
-        "Bronit — O'zbekistondagi mehmonxona va restoranlar uchun tizim: boshqaruv, QR menyu, POS, xonadagi televizor va AI chat-bot bir joyda.",
+        "Bronit — O'zbekistondagi mehmonxona va restoranlar uchun tizim, va Zukkolar — o'zbek tilida bepul IQ test va mantiqiy savollar: Botirjon Shokirov asos solgan loyihalar.",
     },
     experience: {
       title: "Tajriba | Botirjon Shokirov",
@@ -155,6 +155,34 @@ const uz: Dictionary = {
       { value: "+30%", label: "TV va QR menyu orqali ko'proq buyurtma" },
       { value: "70%", label: "mehmon so'rovlari avtomatik yo'naltiriladi" },
     ],
+  },
+
+  zukkolar: {
+    eyebrow: "Mening yana bir loyiham",
+    tagline: "O'zbek tilida bepul IQ test, sertifikat bilan.",
+    summary:
+      "Zukkolar — fikrlashni rivojlantirish haqidagi bepul sayt. 20 savollik IQ test natijasi o'z yoshingizdagilar bilan solishtirib hisoblanadi va QR kodli sertifikat bilan beriladi. Keyin IQ xaritasi har bir savol turini bosqichma-bosqich mashq qildiradi, o'qituvchilar esa mantiqiy savollar to'plamini darsga chop etib oladi.",
+    facts: [
+      { label: "Rol", value: "Muallif va dasturchi" },
+      { label: "Turi", value: "Bepul ta'lim sayti" },
+      { label: "Kim uchun", value: "O'quvchilar, ota-onalar, o'qituvchilar" },
+      { label: "Tillar", value: "UZ / RU" },
+    ],
+    features: [
+      { name: "IQ test", kind: "20 savol · sertifikat", text: "Matritsalar, son va harf ketma-ketliklari, o'xshatishlar. Natija tengdoshlar bilan solishtiriladi va QR kodli sertifikat bilan beriladi." },
+      { name: "IQ xaritasi", kind: "8 yo'l · 3 daraja", text: "Testdan keyin har bir savol turi alohida yo'l: qisqa dars, mashq va sinov testi, har bir javobga izoh bilan." },
+      { name: "Savollar to'plami", kind: "7 to'plam · chop etish", text: "Bog'cha, boshlang'ich va o'rta maktab uchun mantiqiy savollar, javob va izohlari bilan, darsga chop etishga tayyor." },
+      { name: "Reyting", kind: "Yosh guruhlari bo'yicha", text: "Har bir yosh guruhidagi eng yaxshi IQ test natijalari: 10 yoshli bola 10 yoshlilar bilan solishtiriladi." },
+    ],
+    numbers: [
+      { value: "1 200", label: "IQ test bazasidagi savollar" },
+      { value: "255", label: "izohli mantiqiy savollar" },
+      { value: "Bepul", label: "pullik tarif va reklamasiz" },
+    ],
+    open: "Ochish",
+    more: "Zukkolar haqida batafsil",
+    altHome: "Zukkolar bosh sahifasi: o'zbek tilida bepul IQ test, sertifikat bilan",
+    altCollections: "Zukkolar: 1–4 sinf uchun mantiqiy savollar to'plami, javoblari bilan",
   },
 
   projects: {

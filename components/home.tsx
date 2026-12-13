@@ -7,6 +7,7 @@ import BrowserFrame from "@/components/browser-frame";
 import { EmText, Lines } from "@/components/em";
 import ServicesComponent from "@/components/services";
 import { bronit } from "@/data/bronit";
+import { zukkolar } from "@/data/zukkolar";
 import { contentChannels, socialRow } from "@/data/socials";
 import { format } from "@/i18n/get-dictionary";
 import { useI18n } from "@/i18n/provider";
@@ -150,7 +151,7 @@ const HomeComponent = ({ latest }: { latest: PostSummary[] }) => {
                 Bronit<em>.</em>
               </h2>
             </div>
-            <p className="eyebrow hidden sm:block">01 / 01</p>
+            <p className="eyebrow hidden sm:block">01 / 02</p>
           </div>
 
           <Link href={href("/projects")} className="reveal group block" aria-label={h.openShowcase}>
@@ -190,6 +191,57 @@ const HomeComponent = ({ latest }: { latest: PostSummary[] }) => {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══ SECOND PROJECT ═════════════════════════════════ */}
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-6xl px-6 py-24">
+          <div className="reveal mb-12 flex items-end justify-between gap-6">
+            <div>
+              <p className="eyebrow mb-4">{t.zukkolar.eyebrow}</p>
+              <h2 className="display text-6xl sm:text-8xl">
+                Zukkolar<em>.</em>
+              </h2>
+            </div>
+            <p className="eyebrow hidden sm:block">02 / 02</p>
+          </div>
+
+          <div className="reveal grid gap-10 md:grid-cols-[1.3fr_1fr] md:items-center">
+            <a
+              href={zukkolar.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block"
+              aria-label={`${h.visit} ${zukkolar.domain}`}
+            >
+              <BrowserFrame src={zukkolar.images.home} alt={t.zukkolar.altHome} address={zukkolar.domain} width={1440} height={800} />
+            </a>
+            <div>
+              <p className="font-display text-3xl leading-tight text-paper sm:text-4xl">{t.zukkolar.tagline}</p>
+              <ul className="mt-6 border-t border-line">
+                {t.zukkolar.features.map((f, i) => (
+                  <li key={f.name} className="flex items-baseline justify-between gap-4 border-b border-line py-3.5">
+                    <span className="flex items-baseline gap-4">
+                      <span className="font-mono text-[11px] text-flame">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="text-paper">{f.name}</span>
+                    </span>
+                    <span className="eyebrow text-right">{f.kind}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href={zukkolar.url} target="_blank" rel="noopener noreferrer" className="btn-primary group">
+                  {h.visit} {zukkolar.domain}
+                  <FiArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+                <Link href={`${href("/projects")}#zukkolar`} className="btn-ghost group">
+                  {t.zukkolar.more}
+                  <FiArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
