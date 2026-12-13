@@ -16,6 +16,7 @@ const ru: Dictionary = {
     },
     letsTalk: "Связаться",
     toggleMenu: "Открыть меню",
+    skipToContent: "Перейти к содержимому",
     language: "Язык",
     backHome: "На главную",
     name: "Ботиржон Шокиров",

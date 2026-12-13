@@ -17,7 +17,7 @@ const SkillsComponent = () => {
   const s = t.skills;
 
   return (
-    <main className="min-h-screen py-20 sm:py-28">
+    <div className="min-h-screen py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <PageHeader eyebrow={s.eyebrow} title={s.title} />
 
@@ -30,7 +30,7 @@ const SkillsComponent = () => {
             >
               <div className="flex items-baseline justify-between">
                 <h2 className="font-display text-3xl text-paper">{s.categories[key]}</h2>
-                <span className="font-mono text-[11px] text-flame">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-[12px] text-flame">{String(i + 1).padStart(2, "0")}</span>
               </div>
               <ul className="mt-8 flex flex-wrap gap-2">
                 {skills.map((skill) => (
@@ -43,7 +43,7 @@ const SkillsComponent = () => {
           ))}
         </div>
       </div>
-    </main>
+    </div>
   );
 };
 

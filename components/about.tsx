@@ -34,7 +34,7 @@ const AboutComponent = () => {
   }, []);
 
   return (
-    <main className="min-h-screen py-20 sm:py-28">
+    <div className="min-h-screen py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <PageHeader eyebrow={a.eyebrow} title={a.title} />
 
@@ -43,7 +43,7 @@ const AboutComponent = () => {
             {/* Logo mark until there is a photo to put here. */}
             <div className="relative aspect-square w-full max-w-xs border border-line bg-ink-2 p-10">
               <Image src="/logos/logo.png" alt={t.common.name} fill className="object-contain p-12" />
-              <span className="absolute -bottom-3 left-6 flex items-center gap-2 bg-flame px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-black">
+              <span className="absolute -bottom-3 left-6 flex items-center gap-2 bg-flame px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.16em] text-black">
                 <span className="h-1.5 w-1.5 rounded-full bg-black" />
                 {a.available}
               </span>
@@ -78,7 +78,7 @@ const AboutComponent = () => {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 };
 

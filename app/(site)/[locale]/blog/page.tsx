@@ -22,7 +22,7 @@ export default async function BlogPage({ params }: { params: Params }) {
   const t = getDictionary(locale).blog;
 
   return (
-    <main className="min-h-screen py-20 sm:py-28">
+    <div className="min-h-screen py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <PageHeader eyebrow={t.eyebrow} title={t.title}>
           <p className="max-w-xl text-lg leading-relaxed text-paper/70">{t.intro}</p>
@@ -73,6 +73,6 @@ export default async function BlogPage({ params }: { params: Params }) {
           </ol>
         )}
       </div>
-    </main>
+    </div>
   );
 }

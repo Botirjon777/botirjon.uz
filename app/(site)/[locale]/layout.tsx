@@ -74,13 +74,19 @@ export default async function LocaleLayout({
 }: Readonly<{ children: React.ReactNode; params: Params }>) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  const dict = getDictionary(locale);
 
   return (
     <html lang={localeTags[locale]} className="scroll-smooth">
       <body className={`${fontClasses(locale)} font-sans antialiased bg-ink text-paper`}>
-        <I18nProvider locale={locale} dict={getDictionary(locale)}>
+        <a href="#content" className="skip-link">
+          {dict.common.skipToContent}
+        </a>
+        <I18nProvider locale={locale} dict={dict}>
           <NavbarComponent />
-          <div className="pt-16">{children}</div>
+          <main id="content" tabIndex={-1} className="pt-16 focus:outline-none">
+            {children}
+          </main>
           <FooterComponent />
         </I18nProvider>
         <Analytics />

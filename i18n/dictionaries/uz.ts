@@ -16,6 +16,7 @@ const uz: Dictionary = {
     },
     letsTalk: "Bog'lanish",
     toggleMenu: "Menyuni ochish",
+    skipToContent: "Asosiy qismga o'tish",
     language: "Til",
     backHome: "Bosh sahifaga",
     name: "Botirjon Shokirov",

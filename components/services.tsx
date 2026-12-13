@@ -40,7 +40,7 @@ const ServicesComponent = ({ asPage = false }: { asPage?: boolean }) => {
               >
                 <div className="flex items-center justify-between">
                   <Icon className="h-6 w-6 text-flame" />
-                  <span className="font-mono text-[11px] text-mute">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-mono text-[12px] text-mute">{String(i + 1).padStart(2, "0")}</span>
                 </div>
                 <h3 className="mt-10 font-display text-4xl text-paper">{item.title}</h3>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-paper/70">{item.description}</p>
@@ -55,7 +55,7 @@ const ServicesComponent = ({ asPage = false }: { asPage?: boolean }) => {
                   href={socials.telegram.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="eyebrow group mt-8 inline-flex items-center gap-2 !text-flame transition-colors hover:!text-paper"
+                  className="eyebrow group -mb-3 mt-5 inline-flex items-center gap-2 self-start py-3 !text-flame transition-colors hover:!text-paper"
                 >
                   {s.discuss}
                   <FiArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

@@ -46,11 +46,11 @@ export default async function PostPage({ params }: { params: Params }) {
   const others = posts.filter((p) => p.slug !== slug).slice(0, 3);
 
   return (
-    <main className="min-h-screen py-16 sm:py-24">
+    <div className="min-h-screen py-16 sm:py-24">
       <article className="mx-auto max-w-3xl px-6">
         <Link
           href={localizedPath(locale, "/blog")}
-          className="eyebrow group inline-flex items-center gap-2 transition-colors hover:text-flame"
+          className="eyebrow group -my-3 inline-flex items-center gap-2 py-3 transition-colors hover:text-flame"
         >
           <FiArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
           {t.backToBlog}
@@ -103,6 +103,6 @@ export default async function PostPage({ params }: { params: Params }) {
           </ul>
         </aside>
       )}
-    </main>
+    </div>
   );
 }

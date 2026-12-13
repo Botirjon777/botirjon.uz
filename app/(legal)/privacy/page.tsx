@@ -21,7 +21,7 @@ const A = ({ href, children }: { href: string; children: React.ReactNode }) => (
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen py-24">
+    <div className="min-h-screen py-24">
       <div className="max-w-3xl mx-auto px-6">
         <h1 className="text-6xl font-display font-normal text-paper mb-3">
           Privacy <span className="gradient-text">Policy</span>
@@ -82,6 +82,6 @@ export default function PrivacyPage() {
           </p>
         </Section>
       </div>
-    </main>
+    </div>
   );
 }

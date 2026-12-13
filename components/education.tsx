@@ -8,7 +8,7 @@ const EducationComponent = () => {
   const e = t.education;
 
   return (
-    <main className="min-h-screen py-20 sm:py-28">
+    <div className="min-h-screen py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <PageHeader eyebrow={e.eyebrow} title={e.title} />
 
@@ -25,7 +25,7 @@ const EducationComponent = () => {
             <ul className="grid border-t border-line sm:grid-cols-2">
               {e.courses.map((course, i) => (
                 <li key={course} className="flex gap-4 border-b border-line py-3 text-paper/80">
-                  <span className="font-mono text-[11px] leading-6 text-mute">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-mono text-[12px] leading-6 text-mute">{String(i + 1).padStart(2, "0")}</span>
                   {course}
                 </li>
               ))}
@@ -33,7 +33,7 @@ const EducationComponent = () => {
           </div>
         </section>
       </div>
-    </main>
+    </div>
   );
 };
 

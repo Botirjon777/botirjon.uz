@@ -17,6 +17,7 @@ const en = {
     },
     letsTalk: "Let's talk",
     toggleMenu: "Toggle menu",
+    skipToContent: "Skip to content",
     language: "Language",
     backHome: "Back to home",
     name: "Botirjon Shokirov",
