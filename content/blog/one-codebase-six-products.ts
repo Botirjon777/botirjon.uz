@@ -40,6 +40,8 @@ const post: Post = {
       title: "One codebase, six products: how Bronit is put together",
       excerpt:
         "Management, QR menu, POS, in-room TV, an AI chat bot and Telegram alerts. Every hotel buys a different mix, so the code has to work with any combination of modules missing.",
+      description:
+        "Management, QR menu, POS, in-room TV, an AI chat bot and Telegram alerts: how Bronit's code works with whatever mix of modules a hotel buys.",
       body: [
         {
           type: "p",
@@ -124,6 +126,8 @@ const post: Post = {
       title: "Одна кодовая база, шесть продуктов: как устроен Bronit",
       excerpt:
         "Управление, QR-меню, POS, телевизор в номере, AI-бот и уведомления в Telegram. Каждый отель покупает свой набор, поэтому код должен работать при любом сочетании отсутствующих модулей.",
+      description:
+        "Управление, QR-меню, POS, ТВ в номере, AI-бот и Telegram: как код Bronit работает с любым набором модулей, который покупает отель.",
       body: [
         {
           type: "p",
@@ -208,6 +212,8 @@ const post: Post = {
       title: "Bitta kod bazasi, oltita mahsulot: Bronit qanday tuzilgan",
       excerpt:
         "Boshqaruv, QR menyu, POS, xonadagi televizor, AI chat-bot va Telegram bildirishnomalari. Har bir mehmonxona o'z to'plamini sotib oladi, shuning uchun kod modullarning har qanday kombinatsiyasi yo'q bo'lganda ham ishlashi kerak.",
+      description:
+        "Boshqaruv, QR menyu, POS, xonadagi televizor, AI chat-bot va Telegram: Bronit kodi mehmonxona tanlagan har qanday modullar to'plami bilan qanday ishlaydi.",
       body: [
         {
           type: "p",

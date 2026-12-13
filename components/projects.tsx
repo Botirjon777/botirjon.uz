@@ -25,7 +25,7 @@ const ProjectsComponent = () => {
   );
 
   return (
-    <main>
+    <div>
       {/* ═══ TITLE ══════════════════════════════════════════ */}
       <section className="relative overflow-hidden">
         <div
@@ -105,7 +105,7 @@ const ProjectsComponent = () => {
 
           <div className="reveal group mb-px grid gap-px border border-line bg-line md:grid-cols-2">
             <div className="flex flex-col justify-between bg-black p-8 sm:p-10">
-              <p className="font-mono text-[11px] text-flame">erp.bronit.uz</p>
+              <p className="font-mono text-[12px] text-flame">erp.bronit.uz</p>
               <div className="mt-16">
                 <h3 className="font-display text-5xl text-paper">{p.ordersTitle}</h3>
                 <p className="mt-4 max-w-md leading-relaxed text-paper/70">{p.ordersText}</p>
@@ -117,6 +117,7 @@ const ProjectsComponent = () => {
                 alt={p.altErp}
                 width={720}
                 height={600}
+                sizes="(min-width: 768px) 50vw, 100vw"
                 className="h-full w-full object-cover object-left-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
             </div>
@@ -130,7 +131,7 @@ const ProjectsComponent = () => {
                 style={{ transitionDelay: `${(i % 3) * 0.08}s` }}
               >
                 <div className="flex items-center justify-between gap-4">
-                  <span className="font-mono text-[11px] text-flame">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-mono text-[12px] text-flame">{String(i + 1).padStart(2, "0")}</span>
                   <span className="eyebrow text-right">{kind}</span>
                 </div>
                 <div className="mt-10">
@@ -250,7 +251,7 @@ const ProjectsComponent = () => {
                 style={{ transitionDelay: `${(i % 2) * 0.08}s` }}
               >
                 <div className="flex items-center justify-between gap-4">
-                  <span className="font-mono text-[11px] text-flame">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-mono text-[12px] text-flame">{String(i + 1).padStart(2, "0")}</span>
                   <span className="eyebrow text-right">{kind}</span>
                 </div>
                 <div className="mt-10">
@@ -301,7 +302,7 @@ const ProjectsComponent = () => {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 };
 

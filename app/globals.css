@@ -17,6 +17,37 @@ body {
   color: #efeae0;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* Narrow width for the heading serif (Noto Serif Display). Inter and
+     JetBrains Mono have no wdth axis, so they ignore it. */
+  font-variation-settings: "wdth" 62.5;
+}
+
+/* Keyboard focus: an orange ring on every link, button and control. */
+:focus-visible {
+  outline: 2px solid #ff5b2e;
+  outline-offset: 3px;
+}
+
+/* Hidden until a keyboard user tabs to it; then it sits above the header. */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: #ff5b2e;
+  color: #000;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+  outline: 2px solid #efeae0;
+  outline-offset: 2px;
 }
 
 ::selection {
@@ -38,7 +69,7 @@ body::before {
 @layer components {
   /* Small mono label that sits above headings. */
   .eyebrow {
-    @apply font-mono text-[11px] uppercase tracking-[0.22em] text-mute;
+    @apply font-mono text-[12px] uppercase tracking-[0.18em] text-mute;
   }
 
   .display {
@@ -50,11 +81,11 @@ body::before {
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 bg-flame px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.16em] text-black transition-colors duration-200 hover:bg-paper;
+    @apply inline-flex items-center justify-center gap-2 bg-flame px-6 py-3.5 font-mono text-[13px] font-medium uppercase tracking-[0.14em] text-black transition-colors duration-200 hover:bg-paper;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 border border-line px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.16em] text-paper transition-colors duration-200 hover:border-paper;
+    @apply inline-flex items-center justify-center gap-2 border border-line px-6 py-3.5 font-mono text-[13px] font-medium uppercase tracking-[0.14em] text-paper transition-colors duration-200 hover:border-paper;
   }
 
   .link-underline {
@@ -66,7 +97,7 @@ body::before {
   }
 
   .tag {
-    @apply border border-line px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-mute;
+    @apply border border-line px-2.5 py-1 font-mono text-[12px] uppercase tracking-[0.1em] text-mute;
   }
 }
 
@@ -89,7 +120,7 @@ body::before {
   }
 
   .section-subtitle {
-    @apply font-mono text-[11px] uppercase tracking-[0.22em] text-mute mb-12;
+    @apply font-mono text-[12px] uppercase tracking-[0.18em] text-mute mb-12;
   }
 }
 

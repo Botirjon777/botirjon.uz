@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+const title = "Privacy Policy | Botirjon Shokirov";
+const description =
+  "Privacy policy of Postiz Publishing, the private tool Botirjon Shokirov uses to publish to and answer comments on his own YouTube, Instagram and Telegram.";
+const url = "https://botirjon.uz/privacy";
+const image = { url: "/og/default.png", width: 1200, height: 630, type: "image/png", alt: "Botirjon Shokirov" };
+
 export const metadata: Metadata = {
-  title: "Privacy Policy | Botirjon Shokirov",
-  description: "Privacy policy of Postiz Publishing, the private tool Botirjon uses to publish to and answer comments on his own social accounts.",
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: { type: "website", title, description, url, siteName: "Botirjon Shokirov", locale: "en_US", images: [image] },
+  twitter: { card: "summary_large_image", title, description, images: [image] },
 };
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
@@ -21,7 +30,7 @@ const A = ({ href, children }: { href: string; children: React.ReactNode }) => (
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen py-24">
+    <div className="min-h-screen py-24">
       <div className="max-w-3xl mx-auto px-6">
         <h1 className="text-6xl font-display font-normal text-paper mb-3">
           Privacy <span className="gradient-text">Policy</span>
@@ -82,6 +91,6 @@ export default function PrivacyPage() {
           </p>
         </Section>
       </div>
-    </main>
+    </div>
   );
 }

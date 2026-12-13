@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { FiCheck, FiChevronDown, FiGlobe } from "react-icons/fi";
 import { LOCALE_COOKIE, locales, type Locale } from "@/i18n/config";
@@ -24,6 +24,7 @@ export default function LanguageMenu({ path }: { path: string }) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const listId = useId();
 
   // Close on outside click and on Escape (returning focus to the button).
   useEffect(() => {
@@ -51,10 +52,10 @@ export default function LanguageMenu({ path }: { path: string }) {
         ref={buttonRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-haspopup="menu"
         aria-expanded={open}
+        aria-controls={listId}
         aria-label={`${t.common.language}: ${NATIVE_NAMES[locale]}`}
-        className={`flex h-10 items-center gap-2 border px-3 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors ${
+        className={`flex h-10 items-center gap-2 border px-3 font-mono text-[12px] uppercase tracking-[0.18em] transition-colors ${
           open ? "border-paper text-paper" : "border-line text-mute hover:border-paper hover:text-paper"
         }`}
       >
@@ -65,16 +66,15 @@ export default function LanguageMenu({ path }: { path: string }) {
 
       {open && (
         <ul
-          role="menu"
+          id={listId}
           aria-label={t.common.language}
           className="animate-slide-down absolute right-0 top-full z-50 mt-2 min-w-[11rem] border border-line bg-ink-2 py-1 shadow-[0_16px_40px_rgba(0,0,0,0.6)]"
         >
           {locales.map((l) => {
             const current = l === locale;
             return (
-              <li key={l} role="none">
+              <li key={l}>
                 <Link
-                  role="menuitem"
                   href={localizedPath(l, path)}
                   hrefLang={l}
                   lang={l}
@@ -88,7 +88,7 @@ export default function LanguageMenu({ path }: { path: string }) {
                   }`}
                 >
                   <span className="flex items-center gap-3">
-                    <span className="w-6 font-mono text-[11px] uppercase tracking-[0.12em] text-mute">{l}</span>
+                    <span className="w-6 font-mono text-[12px] uppercase tracking-[0.12em] text-mute">{l}</span>
                     {NATIVE_NAMES[l]}
                   </span>
                   {current && <FiCheck className="h-4 w-4" />}

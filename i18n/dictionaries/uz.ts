@@ -16,6 +16,7 @@ const uz: Dictionary = {
     },
     letsTalk: "Bog'lanish",
     toggleMenu: "Menyuni ochish",
+    skipToContent: "Asosiy qismga o'tish",
     language: "Til",
     backHome: "Bosh sahifaga",
     name: "Botirjon Shokirov",
@@ -24,39 +25,46 @@ const uz: Dictionary = {
   meta: {
     siteTitle: "Botirjon Shokirov | Bronit asoschisi, full-stack muhandis",
     siteDescription:
-      "Botirjon Shokirov — Bronit asoschisi va O'zbekistonlik full-stack dasturiy muhandis. TypeScript, React, Next.js va Python.",
+      "Botirjon Shokirov — mehmonxona va restoranlar uchun Bronit tizimi asoschisi, O'zbekistonlik full-stack dasturiy muhandis. TypeScript, React, Next.js, Python.",
     about: {
       title: "Men haqimda | Botirjon Shokirov",
-      description: "Botirjon Shokirov kim: Bronit asoschisi va O'zbekistonlik full-stack muhandis.",
+      description:
+        "Botirjon Shokirov — O'zbekistonlik dasturiy muhandis va Bronit asoschisi. To'liq stekda ishlaydi: React va Next.js, Node.js va Python, PostgreSQL va MongoDB.",
     },
     projects: {
       title: "Bronit & Zukkolar | Botirjon Shokirov",
       description:
-        "Bronit — O'zbekistondagi mehmonxona va restoranlar uchun tizim, va Zukkolar — o'zbek tilida bepul IQ test va mantiqiy savollar: Botirjon Shokirov asos solgan loyihalar.",
+        "Bronit — mehmonxona va restoranlar uchun tizim, Zukkolar — o'zbek tilida bepul IQ test va mantiqiy savollar: Botirjon Shokirov asos solgan loyihalar.",
     },
     experience: {
       title: "Tajriba | Botirjon Shokirov",
-      description: "Botirjon Shokirov qayerlarda ishlagan va nimalar yaratgan.",
+      description:
+        "Botirjon Shokirov tajribasi: Bronit asoschisi, AVADirect, Premium Soft va RadCode kompaniyalarida dasturiy muhandis, 15 dan ortiq faol mijoz bilan frilans.",
     },
     education: {
       title: "Ta'lim | Botirjon Shokirov",
-      description: "Botirjon Shokirovning kompyuter fanlari bo'yicha ta'limi.",
+      description:
+        "Botirjon Shokirov: Varshavadagi University of Economics and Humanities, kompyuter fanlari bakalavri. Algoritmlar, mashinaviy o'qitish, sun'iy intellekt.",
     },
     services: {
       title: "Xizmatlar | Botirjon Shokirov",
-      description: "Botirjon Shokirov yaratadigan landing sahifalar, veb-ilovalar va full-stack tizimlar.",
+      description:
+        "Botirjon Shokirov yaratadigan landing sahifalar, React va Next.js veb-ilovalar, admin panel va Telegram integratsiyali full-stack tizimlar. Narx hajmga qarab.",
     },
     skills: {
       title: "Ko'nikmalar | Botirjon Shokirov",
-      description: "Botirjon Shokirov ishlaydigan texnologiyalar va vositalar.",
+      description:
+        "Botirjon Shokirov ishlaydigan texnologiyalar: frontendda React, Next.js va TypeScript, backendda Node.js va Python, PostgreSQL, MongoDB, AI va DevOps.",
     },
     blog: {
       title: "Blog | Botirjon Shokirov",
-      description: "Bronitni yaratish haqida yozuvlar: mahsulot, arxitektura va muhandislik.",
+      description:
+        "Mehmonxona va restoranlar uchun Bronit tizimini yaratish haqida yozuvlar: mahsulot qanday ishlaydi, nega aynan shunday qurilgan va yo'lda olingan saboqlar.",
     },
     contact: {
       title: "Aloqa | Botirjon Shokirov",
-      description: "Botirjon Shokirov bilan Telegram, Instagram yoki email orqali bog'laning.",
+      description:
+        "Botirjon Shokirovga loyiha, ish taklifi yoki shunchaki salom uchun yozing. U Telegram va Instagramda eng tez javob beradi, email orqali ham bog'lanish mumkin.",
     },
   },
 
@@ -257,6 +265,47 @@ const uz: Dictionary = {
     },
     available: "Yangi loyihalarga ochiqman",
     techTitle: "Texnologiyalar",
+    nowEyebrow: "Hozir",
+    nowTitle: { before: "Nimani ", em: "yaratyapman." },
+    moreAbout: "{name} haqida batafsil",
+    principlesEyebrow: "Qanday ishlayman",
+    principlesTitle: { before: "Amal qiladigan bir nechta ", em: "qoidam." },
+    principles: [
+      {
+        title: "Beshta vosita emas, bitta tizim",
+        text: "Spa'ni bron qilgan mehmon — xonaga kechki ovqat buyurtma qiladigan va ertaga chiqib ketadigan o'sha mehmon. Shuning uchun uning hisobi hammasidan xabardor bo'lishi kerak. Men beshta vositani bir-biriga yopishtirmayman, biznes kerak bo'lganda yoqadigan modullari bor bitta mahsulot yarataman.",
+        post: "why-i-built-bronit",
+        postTitle: "Nega Bronit'ni yaratdim",
+      },
+      {
+        title: "Odamlar allaqachon ishlayotgan joyda ishlash",
+        text: "O'zbekistondagi mehmonxona xodimlari kun bo'yi Telegramda. Shuning uchun Bronit bronlar va xonaga buyurtmalarni o'sha yerga, har birini oldinga suradigan tugmalar bilan yuboradi — xodimlardan yana bitta ilova o'rnatishni so'ramaydi.",
+        post: "telegram-as-a-staff-tool",
+        postTitle: "Telegram ish quroli sifatida",
+      },
+      {
+        title: "Resepshendagi odam uchun yaratish",
+        text: "Bronit'dagi ko'p narsalar mehmonxona xodimlari qanday ishlashini kuzatish natijasida paydo bo'lgan. Ekranlar faqat demoda emas, resepshendagi telefonda ham oson o'qilishi va qulay bo'lishi kerak.",
+        post: "qr-menu-to-kitchen",
+        postTitle: "QR-koddan oshxonagacha",
+      },
+      {
+        title: "Qoidalarni build tekshirsin",
+        text: "Bronit — bitta katta kod bazasi, uning qatlamlari error darajasidagi linter qoidalari bilan yozilgan: noto'g'ri import code review'ni kutmaydi, build'ni to'xtatadi. Mehmonxona sotib olmagan modul shunchaki yo'q, buzilgan emas.",
+        post: "one-codebase-six-products",
+        postTitle: "Bitta kod bazasi, oltita mahsulot",
+      },
+    ],
+    timelineEyebrow: "Xronologiya",
+    timelineTitle: { before: "Qayerlarda ", em: "bo'lganman." },
+    timelineMore: "Butun tajriba",
+    nextEyebrow: "Davomini o'qing",
+    next: {
+      projects: "Bronit va Zukkolar: nima qiladi, qanday tuzilgan va qanday ko'rinadi.",
+      experience: "2022-yildan beri barcha ish joylarim va har birida nima qilganim.",
+      blog: "Bronit'ni yaratish haqida yozuvlar: mahsulot, arxitektura va qarorlar.",
+      contact: "Telegram, Instagram yoki email. Loyiha, ish taklifi yoki shunchaki salom yozing.",
+    },
   },
 
   experience: {
@@ -333,6 +382,8 @@ const uz: Dictionary = {
     degree: "Kompyuter fanlari bakalavri",
     period: "2022-yil mart — 2026-yil fevral",
     location: "Varshava, Polsha",
+    intro:
+      "2022-yildan 2026-yilgacha Varshavada kompyuter fanlarini o'qidim. Birinchi kursdan dasturiy muhandis bo'lib ham ishladim: avval o'sha shahardagi RadCode'da, parallel ravishda frilansda, keyin Premium Soft va AVADirect'da. Quyida fanlar haqiqiy ishda qayerda kerak bo'lgani.",
     coursesTitle: "Asosiy fanlar",
     courses: [
       "Algoritmlar va ma'lumotlar tuzilmalari",
@@ -348,11 +399,61 @@ const uz: Dictionary = {
       "Dasturiy injiniring",
       "Sun'iy intellekt",
     ],
+    appliedEyebrow: "Amalda",
+    appliedTitle: { before: "Fanlar qayerda ", em: "asqotdi." },
+    applied: [
+      {
+        course: "REST API ishlab chiqish",
+        text: "Premium Soft'da turli jamoalar bilan birga ishlab chiqqan va qo'llab-quvvatlagan backend servislar va REST API'lar.",
+      },
+      {
+        course: "Ma'lumotlar bazalari",
+        text: "Bronit'da MongoDB'dan ko'chgandan keyin Drizzle bilan PostgreSQL; Zukkolar'da Prisma bilan PostgreSQL; RadCode'da TypeORM'dan Prisma'ga ko'chirish.",
+      },
+      {
+        course: "Mashinali o'qitish · AI",
+        text: "Talabalar bilan mashinali o'qitish loyihalari va Bronit'da mehmonxona mehmonlariga kechayu kunduz javob beradigan AI chat-bot.",
+      },
+      {
+        course: "Dasturiy injiniring",
+        text: "Bronit — oltita mahsulot uchun bitta kod bazasi. Uning qatlamlarini build tekshiradi, shuning uchun modullar bir-biriga bog'lanib qolmaydi.",
+      },
+      {
+        course: "Bulutli veb-ilovalar",
+        text: "Bronit SaaS platforma sifatida ishlaydi: ko'p mehmonxona uchun bitta veb-ilova, unda har bir xodim faqat o'z mehmonxonasini ko'radi.",
+      },
+      {
+        course: "Operatsion tizimlar",
+        text: "Talabalar bilan virtual mashina loyihalari va Windows kassada kiosk rejimida ishlaydigan Bronit POS.",
+      },
+    ],
+    teachingEyebrow: "O'rgatib o'rganish",
+    teachingText:
+      "2023-yil yanvaridan beri 50 dan ortiq talabaga JavaScript, Python, mashinali o'qitish va virtual mashinalar bo'yicha loyihalarda yordam berdim, barchasi topshirildi.",
+    publicEyebrow: "GitHub'da",
+    repos: [
+      {
+        name: "software-engineer",
+        text: "Intervyuga tayyorlanayotgan dasturchilar uchun o'zbek tilidagi ochiq bilimlar bazasi: frontend, backend, ma'lumotlar bazalari, tarmoqlar, DevOps, system design va algoritmlar — nazariya, savol-javob, masalalar va loyihalar.",
+      },
+      {
+        name: "neetcode-submissions",
+        text: "NeetCode.io'dagi masalalarga yechimlarim: algoritmlar va ma'lumotlar tuzilmalari bo'yicha mashq.",
+      },
+    ],
+    nextEyebrow: "Davomini o'qing",
+    next: {
+      experience: "Bu bilimlar ishga tushgan joylar, RadCode'dan Bronit'gacha.",
+      skills: "Yo'nalishlar bo'yicha vositalar va har biri qayerda ishlatilgani.",
+      projects: "Men yaratayotgan ikki mahsulot: Bronit va Zukkolar.",
+    },
   },
 
   skills: {
     eyebrow: "Ko'nikmalar",
     title: { before: "Men ishlaydigan ", em: "vositalar." },
+    intro:
+      "Ularning ko'pini o'zim yaratayotgan ikki mahsulot — Bronit va Zukkolar'da ishlataman. Qolganlari mijozlar loyihalari, oldingi ish joylari va universitetdan kelgan. Har bir guruh ostida u qayerda ishlatilgani va batafsil sahifalarga havolalar bor.",
     categories: {
       frontend: "Frontend",
       backend: "Backend",
@@ -361,12 +462,63 @@ const uz: Dictionary = {
       devops: "DevOps va vositalar",
       other: "Boshqalar",
     },
+    usedTitle: "Qayerda ishlatganman",
+    used: {
+      frontend:
+        "Bronit'ning asosiy ilovasi ham, Zukkolar ham Next.js, React va TypeScript'da yozilgan, bu sayt ham shunday. RadCode'da eski stillarni MUI 5 ga ko'chirdim, natijada ilova tezligi va ko'rinishi 55% ga yaxshilandi.",
+      backend:
+        "Premium Soft'da backend servislar va REST API'larni ishlab chiqdim va qo'llab-quvvatladim. Bronit'da server qismi Next.js ilovasi ichida alohida servislar sifatida yashaydi: bronlar, kalendar, shartnomalar, menyu, TV, Telegram va fiskal cheklar. Talabalar bilan frilans — JavaScript va Python loyihalari.",
+      database:
+        "Bronit ma'lumotlarni Drizzle orqali PostgreSQL'da saqlaydi; u yerga MongoDB va Mongoose'dan ko'chgan. Zukkolar Prisma bilan PostgreSQL'da ishlaydi. RadCode'da Prisma bilan ko'p ishladim va kod bazasining bir qismini TypeORM'dan Prisma'ga ko'chirdim.",
+      ai: "Bronit'da mehmonlarga kechayu kunduz javob beradigan va haqiqiy so'rovlarni bajara oladigan xodimlarga uzatadigan AI chat-bot bor. Mashinali o'qitish loyihalari talabalar bilan ishimning bir qismi edi, mashinali o'qitish, chuqur o'qitish va AI esa o'qishimning bir qismi.",
+      devops:
+        "Bronit ham, Zukkolar ham Docker'da ishlaydi, kod esa GitHub'dagi Git'da saqlanadi. Bronit'da kod bazasi qatlamlari error darajasidagi ESLint qoidalari bilan yozilgan, shuning uchun modul chegarasini buzadigan importni build'ning o'zi to'xtatadi.",
+      other:
+        "Bronit xodimlariga bildirishnomalar ortida Telegram Bot API turadi: yangi bron yoki buyurtma kerakli jamoaga \"olish\" va \"tayyor\" tugmalari bilan keladi. Zukkolar ham undan foydalanadi. Bronit'ning xonadagi televizorlar uchun launcher'i — televizorlarga o'rnatilgan Flutter ilova.",
+    },
+    githubTitle: "GitHub'da",
+    githubText:
+      "Ochiq repozitoriylarimda Dart, Kotlin, Java, Rust va C++ dagi ishlar, dasturchilar uchun o'zbek tilidagi ochiq bilimlar bazasi va NeetCode masalalariga yechimlarim ham bor.",
+    nextEyebrow: "Davomini o'qing",
+    next: {
+      projects: "Bu vositalar ishda: Bronit va Zukkolar.",
+      experience: "Har bir guruh ortidagi ish joylari va u yerda nima qilganim.",
+      education: "Kompyuter fanlari diplomi va fanlar ishda qayerda asqotgani.",
+    },
   },
 
   contact: {
     eyebrow: "Aloqa",
     title: { before: "Keling, birga\n", em: "haqiqiy", after: " narsa quramiz." },
     intro: "Telegram va Instagram'da eng tez javob beraman. Loyiha, ish taklifi yoki shunchaki salom yozing.",
+    topicsEyebrow: "Nima haqida yozish mumkin",
+    topics: [
+      {
+        title: "Loyiha",
+        text: "Landing sahifa, veb-ilova yoki jamoangiz biznesni boshqaradigan backend va admin paneli bor to'liq tizim. U nima qilishi va kim foydalanishini yozing. Bronit va Zukkolar qanday tizimlar yaratishimni ko'rsatadi.",
+      },
+      {
+        title: "Ish taklifi",
+        text: "Agar muhandis qidirayotgan bo'lsangiz, tajriba sahifasida qayerda ishlaganim va nima qilganim yozilgan — backend API'lardan butun mehmonxona platformasigacha. Butun stek bo'ylab ishlayman: frontda React va Next.js, backendda Node.js va Python, ularning ostida PostgreSQL va MongoDB.",
+      },
+      {
+        title: "Shunchaki salom",
+        text: "Bronit, Zukkolar, blogdagi maqola yoki videolarimdan biri haqidagi savollar ham marhamat.",
+      },
+    ],
+    briefEyebrow: "Yaxshi birinchi xabar",
+    briefTitle: { before: "Aniq javob berishimga ", em: "nima yordam beradi." },
+    briefIntro: "To'liq texnik topshiriq shart emas. Boshlash uchun shu nuqtalar haqida bir necha qator yetarli:",
+    brief: [
+      "Nima qurmoqchisiz va undan kim foydalanadi.",
+      "Hozir nima bor: dizayn, sayt, kod yoki qog'ozda yoki Excel'da yuritilayotgan jarayon.",
+      "Qachon tayyor bo'lishini xohlaysiz va bu muddat qat'iymi.",
+      "Taxminiy byudjet, agar o'ylab qo'ygan bo'lsangiz.",
+    ],
+    servicesEyebrow: "Nima yarataman",
+    whereEyebrow: "Qayerdaman",
+    whereText:
+      "Toshkentda, O'zbekistonda yashayman (UTC+5). O'zbek, rus yoki ingliz tilida yozishingiz mumkin — bu sayt shu uch tilda yozilgan.",
     labels: {
       telegram: "Telegram",
       instagram: "Instagram",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -27,6 +27,8 @@ const NavbarComponent = () => {
   const { t, href } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   // /privacy has no locale version, so the switcher sends it to the home page.
   const path = pathname === "/privacy" ? "/" : stripLocale(pathname);
@@ -41,6 +43,27 @@ const NavbarComponent = () => {
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
+
+  // While the mobile menu is open: focus its first link, close it on Escape
+  // (focus goes back to the toggle) and when the screen grows to desktop size.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    menuRef.current?.querySelector<HTMLElement>("a")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onResize = () => desktop.matches && setMobileOpen(false);
+    document.addEventListener("keydown", onKey);
+    desktop.addEventListener("change", onResize);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      desktop.removeEventListener("change", onResize);
+    };
+  }, [mobileOpen]);
 
   const isActive = (p: string) => path === p || path.startsWith(`${p}/`);
 
@@ -60,7 +83,7 @@ const NavbarComponent = () => {
             className="h-8 w-auto object-contain"
             priority
           />
-          <span className="hidden font-mono text-[11px] uppercase tracking-[0.22em] text-mute xl:inline">
+          <span className="hidden font-mono text-[12px] uppercase tracking-[0.18em] text-mute xl:inline">
             {t.common.name}
           </span>
         </Link>
@@ -70,7 +93,8 @@ const NavbarComponent = () => {
             <li key={p}>
               <Link
                 href={href(p)}
-                className={`font-mono text-[11px] uppercase tracking-[0.18em] transition-colors duration-200 ${
+                aria-current={isActive(p) ? "page" : undefined}
+                className={`flex h-11 items-center font-mono text-[13px] uppercase tracking-[0.16em] transition-colors duration-200 ${
                   isActive(p) ? "text-flame" : "text-mute hover:text-paper"
                 }`}
               >
@@ -80,20 +104,20 @@ const NavbarComponent = () => {
           ))}
         </ul>
 
-        <div className="hidden items-center gap-6 lg:flex">
+        {/* One language menu for both layouts, so it is in the page only once. */}
+        <div className="flex items-center gap-4 lg:gap-6">
           <LanguageMenu path={path} />
-          <Link href={href("/contact")} className="btn-primary !px-4 !py-2.5">
+          <Link href={href("/contact")} className="btn-primary hidden !px-4 !py-2.5 lg:inline-flex">
             {t.common.letsTalk}
           </Link>
-        </div>
-
-        <div className="flex items-center gap-4 lg:hidden">
-          <LanguageMenu path={path} />
           <button
+            ref={toggleRef}
+            type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="flex h-10 w-10 items-center justify-center text-paper"
+            className="flex h-11 w-11 items-center justify-center text-paper lg:hidden"
             aria-label={t.common.toggleMenu}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
           >
             {mobileOpen ? <HiX className="h-5 w-5" /> : <HiMenu className="h-5 w-5" />}
           </button>
@@ -101,7 +125,11 @@ const NavbarComponent = () => {
       </nav>
 
       {mobileOpen && (
-        <div className="animate-slide-down border-t border-line bg-black px-6 pb-8 pt-4 lg:hidden">
+        <div
+          ref={menuRef}
+          id="mobile-menu"
+          className="animate-slide-down border-t border-line bg-black px-6 pb-8 pt-4 lg:hidden"
+        >
           <ul className="flex flex-col">
             {[...NAV, "/skills", "/contact"].map((p) => {
               const key = p === "/skills" ? "skills" : p === "/contact" ? "contact" : NAV_KEY[p as keyof typeof NAV_KEY];
@@ -109,6 +137,7 @@ const NavbarComponent = () => {
                 <li key={p} className="border-b border-line">
                   <Link
                     href={href(p)}
+                    aria-current={isActive(p) ? "page" : undefined}
                     className={`block py-4 font-display text-3xl ${isActive(p) ? "italic text-flame" : "text-paper"}`}
                   >
                     {t.common.nav[key]}

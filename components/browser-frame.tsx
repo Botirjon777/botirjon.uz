@@ -25,7 +25,7 @@ const BrowserFrame = ({
         <i className="h-2.5 w-2.5 rounded-full bg-paper/20" />
         <i className="h-2.5 w-2.5 rounded-full bg-flame" />
       </span>
-      <span className="truncate font-mono text-[11px] tracking-[0.08em] text-mute">
+      <span className="truncate font-mono text-[12px] tracking-[0.08em] text-mute">
         {address}
       </span>
     </div>
@@ -36,6 +36,7 @@ const BrowserFrame = ({
         width={width}
         height={height}
         priority={priority}
+        sizes="(min-width: 1152px) 1104px, 100vw"
         className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
       />
     </div>
