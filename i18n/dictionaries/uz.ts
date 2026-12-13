@@ -24,39 +24,46 @@ const uz: Dictionary = {
   meta: {
     siteTitle: "Botirjon Shokirov | Bronit asoschisi, full-stack muhandis",
     siteDescription:
-      "Botirjon Shokirov — Bronit asoschisi va O'zbekistonlik full-stack dasturiy muhandis. TypeScript, React, Next.js va Python.",
+      "Botirjon Shokirov — mehmonxona va restoranlar uchun Bronit tizimi asoschisi, O'zbekistonlik full-stack dasturiy muhandis. TypeScript, React, Next.js, Python.",
     about: {
       title: "Men haqimda | Botirjon Shokirov",
-      description: "Botirjon Shokirov kim: Bronit asoschisi va O'zbekistonlik full-stack muhandis.",
+      description:
+        "Botirjon Shokirov — O'zbekistonlik dasturiy muhandis va Bronit asoschisi. To'liq stekda ishlaydi: React va Next.js, Node.js va Python, PostgreSQL va MongoDB.",
     },
     projects: {
       title: "Bronit & Zukkolar | Botirjon Shokirov",
       description:
-        "Bronit — O'zbekistondagi mehmonxona va restoranlar uchun tizim, va Zukkolar — o'zbek tilida bepul IQ test va mantiqiy savollar: Botirjon Shokirov asos solgan loyihalar.",
+        "Bronit — mehmonxona va restoranlar uchun tizim, Zukkolar — o'zbek tilida bepul IQ test va mantiqiy savollar: Botirjon Shokirov asos solgan loyihalar.",
     },
     experience: {
       title: "Tajriba | Botirjon Shokirov",
-      description: "Botirjon Shokirov qayerlarda ishlagan va nimalar yaratgan.",
+      description:
+        "Botirjon Shokirov tajribasi: Bronit asoschisi, AVADirect, Premium Soft va RadCode kompaniyalarida dasturiy muhandis, 15 dan ortiq faol mijoz bilan frilans.",
     },
     education: {
       title: "Ta'lim | Botirjon Shokirov",
-      description: "Botirjon Shokirovning kompyuter fanlari bo'yicha ta'limi.",
+      description:
+        "Botirjon Shokirov: Varshavadagi University of Economics and Humanities, kompyuter fanlari bakalavri. Algoritmlar, mashinaviy o'qitish, sun'iy intellekt.",
     },
     services: {
       title: "Xizmatlar | Botirjon Shokirov",
-      description: "Botirjon Shokirov yaratadigan landing sahifalar, veb-ilovalar va full-stack tizimlar.",
+      description:
+        "Botirjon Shokirov yaratadigan landing sahifalar, React va Next.js veb-ilovalar, admin panel va Telegram integratsiyali full-stack tizimlar. Narx hajmga qarab.",
     },
     skills: {
       title: "Ko'nikmalar | Botirjon Shokirov",
-      description: "Botirjon Shokirov ishlaydigan texnologiyalar va vositalar.",
+      description:
+        "Botirjon Shokirov ishlaydigan texnologiyalar: frontendda React, Next.js va TypeScript, backendda Node.js va Python, PostgreSQL, MongoDB, AI va DevOps.",
     },
     blog: {
       title: "Blog | Botirjon Shokirov",
-      description: "Bronitni yaratish haqida yozuvlar: mahsulot, arxitektura va muhandislik.",
+      description:
+        "Mehmonxona va restoranlar uchun Bronit tizimini yaratish haqida yozuvlar: mahsulot qanday ishlaydi, nega aynan shunday qurilgan va yo'lda olingan saboqlar.",
     },
     contact: {
       title: "Aloqa | Botirjon Shokirov",
-      description: "Botirjon Shokirov bilan Telegram, Instagram yoki email orqali bog'laning.",
+      description:
+        "Botirjon Shokirovga loyiha, ish taklifi yoki shunchaki salom uchun yozing. U Telegram va Instagramda eng tez javob beradi, email orqali ham bog'lanish mumkin.",
     },
   },
 

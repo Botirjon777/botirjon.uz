@@ -27,6 +27,8 @@ const post: Post = {
       title: "Telegram as a staff tool: why Bronit has no staff app to install",
       excerpt:
         "Hotel staff in Uzbekistan already live in Telegram. So Bronit sends bookings, room-service orders and guest requests there, with buttons that move each one forward.",
+      description:
+        "Hotel staff in Uzbekistan already live in Telegram, so Bronit sends bookings, room-service orders and guest requests there, with buttons to act on each.",
       body: [
         {
           type: "p",
@@ -111,6 +113,8 @@ const post: Post = {
       title: "Telegram как рабочий инструмент: почему у Bronit нет отдельного приложения для персонала",
       excerpt:
         "Персонал отелей в Узбекистане и так весь день в Telegram. Поэтому Bronit отправляет туда бронирования, заказы в номер и просьбы гостей, с кнопками, которые двигают каждый заказ дальше.",
+      description:
+        "Персонал отелей Узбекистана и так в Telegram, поэтому Bronit отправляет туда бронирования, заказы в номер и просьбы гостей с кнопками действий.",
       body: [
         {
           type: "p",
@@ -195,6 +199,8 @@ const post: Post = {
       title: "Telegram ish quroli sifatida: nega Bronit xodimlari uchun alohida ilova yo'q",
       excerpt:
         "O'zbekistondagi mehmonxona xodimlari kun bo'yi Telegramda. Shuning uchun Bronit bronlar, xonaga buyurtmalar va mehmon so'rovlarini o'sha yerga yuboradi, har birini oldinga suradigan tugmalar bilan.",
+      description:
+        "Mehmonxona xodimlari kun bo'yi Telegramda, shuning uchun Bronit bronlar, xonaga buyurtmalar va mehmon so'rovlarini tugmalar bilan o'sha yerga yuboradi.",
       body: [
         {
           type: "p",

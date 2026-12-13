@@ -4,10 +4,11 @@ import { notFound } from "next/navigation";
 import { FiArrowLeft, FiArrowUpRight } from "react-icons/fi";
 import { PostBody } from "@/components/blog/rich-text";
 import { getPost, posts } from "@/content/blog";
-import { isLocale, locales, localeTags, localizedPath } from "@/i18n/config";
+import { isLocale, locales, localizedPath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { formatDate } from "@/lib/date";
-import { alternatesFor } from "@/i18n/metadata";
+import { SITE_URL, shareMetadata } from "@/i18n/metadata";
+import { jsonLd, postJsonLd } from "@/i18n/structured-data";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -21,19 +22,19 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!isLocale(locale) || !post) return {};
   const c = post.content[locale];
   const title = `${c.title} | ${getDictionary(locale).common.name}`;
-  return {
+  return shareMetadata({
+    locale,
+    path: `/blog/${slug}`,
     title,
-    description: c.excerpt,
-    alternates: alternatesFor(locale, `/blog/${slug}`),
+    description: c.description ?? c.excerpt,
     openGraph: {
       type: "article",
-      title: c.title,
-      description: c.excerpt,
       publishedTime: post.date,
-      locale: localeTags[locale].replace(/-/g, "_"),
+      modifiedTime: post.date,
+      authors: [SITE_URL],
       tags: post.tags,
     },
-  };
+  });
 }
 
 export default async function PostPage({ params }: { params: Params }) {
@@ -47,6 +48,7 @@ export default async function PostPage({ params }: { params: Params }) {
 
   return (
     <main className="min-h-screen py-16 sm:py-24">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(postJsonLd(locale, post)) }} />
       <article className="mx-auto max-w-3xl px-6">
         <Link
           href={localizedPath(locale, "/blog")}

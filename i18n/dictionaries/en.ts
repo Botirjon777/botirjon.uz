@@ -28,36 +28,43 @@ const en = {
       "Botirjon Shokirov is the founder of Bronit and a full-stack software engineer based in Uzbekistan, working with TypeScript, React, Next.js and Python.",
     about: {
       title: "About | Botirjon Shokirov",
-      description: "Who Botirjon Shokirov is: founder of Bronit and full-stack engineer in Uzbekistan.",
+      description:
+        "Botirjon Shokirov is a software engineer from Uzbekistan and the founder of Bronit, working across the full stack with React, Next.js, Node.js and Python.",
     },
     projects: {
       title: "Bronit & Zukkolar | Botirjon Shokirov",
       description:
-        "Bronit, software for hotels and restaurants in Uzbekistan, and Zukkolar, a free IQ test and logic questions in Uzbek: the projects Botirjon Shokirov founded and built.",
+        "Bronit, software for hotels and restaurants in Uzbekistan, and Zukkolar, a free IQ test and logic questions in Uzbek: projects Botirjon Shokirov built.",
     },
     experience: {
       title: "Experience | Botirjon Shokirov",
-      description: "Where Botirjon Shokirov has worked and what he built there.",
+      description:
+        "Botirjon Shokirov's experience: founder of Bronit, software engineer at AVADirect, Premium Soft and RadCode, and freelance work for 15+ active clients.",
     },
     education: {
       title: "Education | Botirjon Shokirov",
-      description: "Botirjon Shokirov's academic background in computer science.",
+      description:
+        "Botirjon Shokirov's B.Sc. in Computer Science at the University of Economics and Humanities in Warsaw: algorithms, machine learning, AI and cloud web apps.",
     },
     services: {
       title: "Services | Botirjon Shokirov",
-      description: "Landing pages, web apps and full-stack systems built by Botirjon Shokirov.",
+      description:
+        "Landing pages, React and Next.js web apps and full-stack systems with admin panels and Telegram integrations, built by Botirjon Shokirov. Priced by scope.",
     },
     skills: {
       title: "Skills | Botirjon Shokirov",
-      description: "Technologies and tools Botirjon Shokirov works with.",
+      description:
+        "The tools Botirjon Shokirov works with: React, Next.js and TypeScript on the front end, Node.js and Python on the back end, PostgreSQL, MongoDB, AI and DevOps.",
     },
     blog: {
       title: "Blog | Botirjon Shokirov",
-      description: "Notes on building Bronit: product, architecture and the engineering behind it.",
+      description:
+        "Notes from building Bronit, hotel and restaurant software in Uzbekistan: how the product works, why it is built the way it is, and lessons along the way.",
     },
     contact: {
       title: "Contact | Botirjon Shokirov",
-      description: "Get in touch with Botirjon Shokirov on Telegram, Instagram or email.",
+      description:
+        "Contact Botirjon Shokirov about a project, a role or just to say hi. He answers fastest on Telegram and Instagram; email, LinkedIn and GitHub work too.",
     },
   },
 

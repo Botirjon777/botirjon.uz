@@ -11,8 +11,10 @@ export type Block =
 
 export interface PostTranslation {
   title: string;
-  /** One or two sentences for the blog index and meta description. */
+  /** One or two sentences for the blog index (and the meta description when `description` is absent). */
   excerpt: string;
+  /** Meta description, 120–160 characters, for when the excerpt is too long to be one. */
+  description?: string;
   body: Block[];
 }
 

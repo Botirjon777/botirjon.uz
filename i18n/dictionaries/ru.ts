@@ -24,10 +24,11 @@ const ru: Dictionary = {
   meta: {
     siteTitle: "Ботиржон Шокиров | Основатель Bronit, full-stack инженер",
     siteDescription:
-      "Ботиржон Шокиров — основатель Bronit и full-stack инженер из Узбекистана. TypeScript, React, Next.js и Python.",
+      "Ботиржон Шокиров — основатель Bronit, системы для отелей и ресторанов, и full-stack инженер из Узбекистана. TypeScript, React, Next.js и Python.",
     about: {
       title: "Обо мне | Ботиржон Шокиров",
-      description: "Кто такой Ботиржон Шокиров: основатель Bronit и full-stack инженер из Узбекистана.",
+      description:
+        "Ботиржон Шокиров — инженер-программист из Узбекистана и основатель Bronit. Работает во всём стеке: React и Next.js, Node.js и Python, PostgreSQL и MongoDB.",
     },
     projects: {
       title: "Bronit & Zukkolar | Ботиржон Шокиров",
@@ -36,27 +37,33 @@ const ru: Dictionary = {
     },
     experience: {
       title: "Опыт | Ботиржон Шокиров",
-      description: "Где работал Ботиржон Шокиров и что он там создал.",
+      description:
+        "Опыт Ботиржона Шокирова: основатель Bronit, инженер-программист в AVADirect, Premium Soft и RadCode, фриланс с более чем 15 активными клиентами.",
     },
     education: {
       title: "Образование | Ботиржон Шокиров",
-      description: "Образование Ботиржона Шокирова в области компьютерных наук.",
+      description:
+        "Ботиржон Шокиров: бакалавр компьютерных наук, University of Economics and Humanities в Варшаве. Алгоритмы, машинное обучение, ИИ и облачные веб-приложения.",
     },
     services: {
       title: "Услуги | Ботиржон Шокиров",
-      description: "Лендинги, веб-приложения и full-stack системы от Ботиржона Шокирова.",
+      description:
+        "Лендинги, веб-приложения на React и Next.js и full-stack системы с админ-панелью и интеграцией с Telegram от Ботиржона Шокирова. Цена — по объёму задачи.",
     },
     skills: {
       title: "Навыки | Ботиржон Шокиров",
-      description: "Технологии и инструменты, с которыми работает Ботиржон Шокиров.",
+      description:
+        "Технологии Ботиржона Шокирова: React, Next.js и TypeScript на фронтенде, Node.js и Python на бэкенде, PostgreSQL и MongoDB, а также ИИ и DevOps.",
     },
     blog: {
       title: "Блог | Ботиржон Шокиров",
-      description: "Заметки о создании Bronit: продукт, архитектура и инженерия.",
+      description:
+        "Заметки о создании Bronit, системы для отелей и ресторанов Узбекистана: как устроен продукт, почему он сделан именно так и чему я учусь по пути.",
     },
     contact: {
       title: "Контакты | Ботиржон Шокиров",
-      description: "Свяжитесь с Ботиржоном Шокировым в Telegram, Instagram или по почте.",
+      description:
+        "Напишите Ботиржону Шокирову о проекте, вакансии или просто чтобы поздороваться. Быстрее всего он отвечает в Telegram и Instagram, есть и почта.",
     },
   },
 

@@ -4,6 +4,7 @@ import HomeComponent, { type PostSummary } from "@/components/home";
 import { isLocale } from "@/i18n/config";
 import { alternatesFor } from "@/i18n/metadata";
 import { posts } from "@/content/blog";
+import { homeJsonLd, jsonLd } from "@/i18n/structured-data";
 
 type Params = Promise<{ locale: string }>;
 
@@ -25,5 +26,10 @@ export default async function HomePage({ params }: { params: Params }) {
     excerpt: p.content[locale].excerpt,
   }));
 
-  return <HomeComponent latest={latest} />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(homeJsonLd(locale)) }} />
+      <HomeComponent latest={latest} />
+    </>
+  );
 }

@@ -192,6 +192,8 @@ const post: Post = {
       title: "Nega Bronit'ni yaratdim",
       excerpt:
         "O'zbekistondagi ko'plab mehmonxonalar spa, zallar va xonaga xizmatni hali ham qog'oz jurnal va Excel'da yuritadi. Bronit shularning barchasini bitta tizim bilan almashtirish uchun paydo bo'ldi.",
+      description:
+        "O'zbekistondagi mehmonxonalar spa, zallar va xonaga xizmatni hali ham qog'oz jurnal va Excel'da yuritadi. Bronit ularni bitta tizim bilan almashtiradi.",
       body: [
         {
           type: "p",
