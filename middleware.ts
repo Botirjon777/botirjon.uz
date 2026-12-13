@@ -23,9 +23,16 @@ export function middleware(req: NextRequest) {
   const hasLocale = locales.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
   if (hasLocale) return NextResponse.next();
 
+  // A first segment shaped like a language code we don't serve (/de, /fr/…):
+  // prefixing it would only redirect to /en/de and 404 there, so 404 here.
+  if (/^\/[a-z]{2}(\/|$)/i.test(pathname)) return NextResponse.next();
+
   // Paths without a locale, including the old /about, /projects… URLs.
+  // Old per-repository pages (/projects/:slug) are gone; send them straight to
+  // the localized showcase in one hop.
+  const rest = /^\/projects\/[^/]+\/?$/.test(pathname) ? "/projects" : pathname;
   const url = req.nextUrl.clone();
-  url.pathname = `/${pickLocale(req)}${pathname === "/" ? "" : pathname}`;
+  url.pathname = `/${pickLocale(req)}${rest === "/" ? "" : rest}`;
   return NextResponse.redirect(url);
 }
 

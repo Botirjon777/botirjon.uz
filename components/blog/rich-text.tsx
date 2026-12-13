@@ -92,7 +92,7 @@ function renderBlock(block: Block, i: number, simplifiedLabel: string): ReactNod
     case "image":
       return (
         <figure key={i} className="!my-12">
-          <Image src={block.src} alt={block.alt} width={1440} height={800} className="h-auto w-full border border-line" />
+          <Image src={block.src} alt={block.alt} width={1440} height={800} sizes="(min-width: 768px) 720px, 100vw" className="h-auto w-full border border-line" />
           {block.caption && <figcaption className="eyebrow mt-3">{block.caption}</figcaption>}
         </figure>
       );
