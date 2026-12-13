@@ -17,6 +17,9 @@ body {
   color: #efeae0;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* Narrow width for the heading serif (Noto Serif Display). Inter and
+     JetBrains Mono have no wdth axis, so they ignore it. */
+  font-variation-settings: "wdth" 62.5;
 }
 
 /* Keyboard focus: an orange ring on every link, button and control. */
