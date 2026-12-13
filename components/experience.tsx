@@ -8,7 +8,7 @@ const ExperienceComponent = () => {
   const e = t.experience;
 
   return (
-    <main className="min-h-screen py-20 sm:py-28">
+    <div className="min-h-screen py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <PageHeader eyebrow={e.eyebrow} title={e.title} />
 
@@ -23,7 +23,7 @@ const ExperienceComponent = () => {
                 <p className="eyebrow">{item.period}</p>
                 <p className="mt-2 text-sm text-mute">{item.location}</p>
                 {item.current && (
-                  <span className="mt-4 inline-flex items-center gap-2 border border-flame px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-flame">
+                  <span className="mt-4 inline-flex items-center gap-2 border border-flame px-2.5 py-1 font-mono text-[12px] uppercase tracking-[0.16em] text-flame">
                     <span className="h-1.5 w-1.5 rounded-full bg-flame" />
                     {e.current}
                   </span>
@@ -46,7 +46,7 @@ const ExperienceComponent = () => {
           ))}
         </ol>
       </div>
-    </main>
+    </div>
   );
 };
 

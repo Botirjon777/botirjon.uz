@@ -80,7 +80,7 @@ function renderBlock(block: Block, i: number, simplifiedLabel: string): ReactNod
     case "code":
       return (
         <figure key={i} className="!my-10 border border-line bg-ink-2">
-          <figcaption className="flex items-center justify-between border-b border-line px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-mute">
+          <figcaption className="flex items-center justify-between border-b border-line px-4 py-2.5 font-mono text-[12px] uppercase tracking-[0.16em] text-mute">
             <span>{block.lang}</span>
             <span>{simplifiedLabel}</span>
           </figcaption>

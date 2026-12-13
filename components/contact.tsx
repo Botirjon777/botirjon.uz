@@ -18,7 +18,7 @@ const ContactComponent = () => {
   const { t } = useI18n();
 
   return (
-    <main className="min-h-screen py-20 sm:py-28">
+    <div className="min-h-screen py-20 sm:py-28">
       <div className="mx-auto max-w-5xl px-6">
         <p className="eyebrow animate-fade-in-up mb-6">{t.contact.eyebrow}</p>
         <h1 className="display animate-fade-in-up delay-100 text-6xl sm:text-8xl">
@@ -52,7 +52,7 @@ const ContactComponent = () => {
           ))}
         </ul>
       </div>
-    </main>
+    </div>
   );
 };
 

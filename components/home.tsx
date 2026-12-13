@@ -15,6 +15,12 @@ import { formatDate } from "@/lib/date";
 import { useReveal } from "@/hooks/use-reveal";
 
 const CAREER_START = new Date(2023, 0, 1);
+const YEAR_MS = 1000 * 60 * 60 * 24 * 365.25;
+
+/** Whole years since CAREER_START. */
+function careerYears(): number {
+  return Math.floor((Date.now() - CAREER_START.getTime()) / YEAR_MS);
+}
 
 export interface PostSummary {
   slug: string;
@@ -73,11 +79,10 @@ const HomeComponent = ({ latest }: { latest: PostSummary[] }) => {
   const h = t.home;
   const time = useTashkentTime();
 
-  const [years, setYears] = useState("3");
-  useEffect(() => {
-    const diff = Date.now() - CAREER_START.getTime();
-    setYears(String(Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25))));
-  }, []);
+  // Worked out during render, so the server HTML already has the real number.
+  // The page is prerendered, so the HTML keeps the count from build time until
+  // the next build; suppressHydrationWarning covers a build from last year.
+  const [years] = useState(careerYears);
 
   return (
     <>
@@ -105,8 +110,8 @@ const HomeComponent = ({ latest }: { latest: PostSummary[] }) => {
           </h1>
 
           <div className="animate-fade-in-up delay-200 mt-12 grid gap-10 md:grid-cols-[1.2fr_1fr] md:items-end">
-            <p className="max-w-xl text-lg leading-relaxed text-paper/70">
-              {format(h.intro.before, { years })}
+            <p className="max-w-xl text-lg leading-relaxed text-paper/70" suppressHydrationWarning>
+              {format(h.intro.before, { years: String(years) })}
               <Link href={href("/projects")} className="link-underline">
                 {h.intro.link}
               </Link>
@@ -131,7 +136,7 @@ const HomeComponent = ({ latest }: { latest: PostSummary[] }) => {
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-mute transition-colors hover:text-flame"
+                className="-my-2 inline-flex items-center gap-2 py-2 font-mono text-[12px] uppercase tracking-[0.16em] text-mute transition-colors hover:text-flame"
               >
                 <Icon className="h-4 w-4" />
                 {t.contact.labels[key]}
@@ -184,7 +189,7 @@ const HomeComponent = ({ latest }: { latest: PostSummary[] }) => {
               {t.bronit.products.map((p, i) => (
                 <li key={p.name} className="flex items-baseline justify-between gap-4 border-b border-line py-3.5">
                   <span className="flex items-baseline gap-4">
-                    <span className="font-mono text-[11px] text-flame">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-mono text-[12px] text-flame">{String(i + 1).padStart(2, "0")}</span>
                     <span className="text-paper">{p.name}</span>
                   </span>
                   <span className="eyebrow text-right">{p.kind}</span>
@@ -224,7 +229,7 @@ const HomeComponent = ({ latest }: { latest: PostSummary[] }) => {
                 {t.zukkolar.features.map((f, i) => (
                   <li key={f.name} className="flex items-baseline justify-between gap-4 border-b border-line py-3.5">
                     <span className="flex items-baseline gap-4">
-                      <span className="font-mono text-[11px] text-flame">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="font-mono text-[12px] text-flame">{String(i + 1).padStart(2, "0")}</span>
                       <span className="text-paper">{f.name}</span>
                     </span>
                     <span className="eyebrow text-right">{f.kind}</span>
@@ -263,7 +268,7 @@ const HomeComponent = ({ latest }: { latest: PostSummary[] }) => {
                 className="reveal border-b border-line py-10 transition-colors hover:bg-ink-2 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0"
                 style={{ transitionDelay: `${i * 0.08}s` }}
               >
-                <p className="font-mono text-[11px] text-flame">{String(i + 1).padStart(2, "0")}</p>
+                <p className="font-mono text-[12px] text-flame">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-6 font-display text-4xl text-paper">{title}</h3>
                 <p className="mt-4 leading-relaxed text-paper/70">{text}</p>
                 <ul className="mt-6 flex flex-wrap gap-2">
@@ -284,9 +289,11 @@ const HomeComponent = ({ latest }: { latest: PostSummary[] }) => {
               { n: "30+", label: h.stats.clients },
               { n: "6", label: h.stats.products },
             ].map(({ n, label }) => (
-              <div key={label}>
-                <dt className="font-display text-6xl text-paper sm:text-7xl">{n}</dt>
-                <dd className="eyebrow mt-2">{label}</dd>
+              <div key={label} className="flex flex-col-reverse">
+                <dt className="eyebrow mt-2">{label}</dt>
+                <dd className="font-display text-6xl text-paper sm:text-7xl" suppressHydrationWarning>
+                  {n}
+                </dd>
               </div>
             ))}
           </dl>
@@ -315,7 +322,10 @@ const HomeComponent = ({ latest }: { latest: PostSummary[] }) => {
           <div className="mx-auto max-w-6xl px-6 py-24">
             <div className="reveal mb-12 flex items-end justify-between gap-6">
               <h2 className="display text-5xl sm:text-6xl">{h.latestPosts}</h2>
-              <Link href={href("/blog")} className="eyebrow inline-flex items-center gap-2 transition-colors hover:text-flame">
+              <Link
+                href={href("/blog")}
+                className="eyebrow -my-3 inline-flex items-center gap-2 py-3 transition-colors hover:text-flame"
+              >
                 {h.allPosts}
                 <FiArrowRight className="h-4 w-4" />
               </Link>

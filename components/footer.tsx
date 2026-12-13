@@ -40,7 +40,7 @@ const FooterComponent = () => {
             <ul className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
               {PAGES.map(([path, key]) => (
                 <li key={path}>
-                  <Link href={href(path)} className="text-paper/80 transition-colors hover:text-flame">
+                  <Link href={href(path)} className="-my-1.5 inline-block py-1.5 text-paper/80 transition-colors hover:text-flame">
                     {t.common.nav[key]}
                   </Link>
                 </li>
@@ -57,7 +57,7 @@ const FooterComponent = () => {
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 text-paper/80 transition-colors hover:text-flame"
+                    className="-my-1.5 inline-flex items-center gap-2.5 py-1.5 text-paper/80 transition-colors hover:text-flame"
                   >
                     <Icon className="h-4 w-4" />
                     {t.contact.labels[key]}
@@ -68,11 +68,11 @@ const FooterComponent = () => {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col justify-between gap-3 border-t border-line pt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-mute sm:flex-row">
+        <div className="mt-16 flex flex-col justify-between gap-3 border-t border-line pt-6 font-mono text-[12px] uppercase tracking-[0.18em] text-mute sm:flex-row">
           <p>
             © {year} {t.common.name}
           </p>
-          <Link href="/privacy" className="transition-colors hover:text-paper">
+          <Link href="/privacy" className="-my-2 self-start py-2 transition-colors hover:text-paper">
             {t.common.nav.privacy}
           </Link>
         </div>

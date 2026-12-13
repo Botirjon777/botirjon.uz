@@ -17,9 +17,14 @@ export default function PrivacyLayout({ children }: Readonly<{ children: React.R
   return (
     <html lang="en-US" className="scroll-smooth">
       <body className={`${fontClasses("en")} font-sans antialiased bg-ink text-paper`}>
+        <a href="#content" className="skip-link">
+          {getDictionary("en").common.skipToContent}
+        </a>
         <I18nProvider locale="en" dict={getDictionary("en")}>
           <NavbarComponent />
-          <div className="pt-16">{children}</div>
+          <main id="content" tabIndex={-1} className="pt-16 focus:outline-none">
+            {children}
+          </main>
           <FooterComponent />
         </I18nProvider>
       </body>
